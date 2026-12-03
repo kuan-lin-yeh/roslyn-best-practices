@@ -327,7 +327,9 @@ context.RegisterSourceOutput(classProvider.Collect(),
         foreach (var ns in namespaces)
         {
             if (!seen.Add(ns)) continue;
-            var hintSuffix = string.IsNullOrEmpty(ns) ? "" : $".{ns}";
+            var hintSuffix = string.IsNullOrEmpty(ns)
+                ? ""
+                : $".{SharedGeneratorHelpers.EncodeHintSegment(ns!)}";
             spc.AddSource($"Target{hintSuffix}.g.cs",
                 SourceText.From(_GenerateSource(ns), Encoding.UTF8));
         }
@@ -401,6 +403,7 @@ var sliceAttr = classSymbol.GetAttributes()
 LINQ inside `_GenerateSource` (the method that builds the string) is acceptable.
 It runs once per compilation, triggered only when Roslyn determines the model
 actually changed — not on every keystroke.
+
 
 ---
 
