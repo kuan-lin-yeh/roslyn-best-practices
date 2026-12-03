@@ -329,7 +329,7 @@ context.RegisterSourceOutput(classProvider.Collect(),
             if (!seen.Add(ns)) continue;
             var hintSuffix = string.IsNullOrEmpty(ns)
                 ? ""
-                : $".{GeneratorHelpers.EncodeHintSegment(ns!)}";
+                : $".{EncodeHintSegment(ns!)}"; // escapes namespace for hint names
             spc.AddSource($"Target{hintSuffix}.g.cs",
                 SourceText.From(_GenerateSource(ns), Encoding.UTF8));
         }
